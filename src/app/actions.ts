@@ -476,3 +476,12 @@ export async function changePasswordAction(_: unknown, fd: FormData) {
   await prisma.user.update({ where: { id: me.id }, data: { passwordHash: await hashPassword(next) } });
   return { ok: "Password changed." };
 }
+
+/** Archive or unarchive any number of jobs at once from the jobs list. */
+export async function setJobsArchivedAction(ids: string[], archived: boolean) {
+  await requirePerm("manageJobs");
+  const clean = ids.filter((id) => typeof id === "string").slice(0, 1000);
+  if (clean.length) await prisma.job.updateMany({ where: { id: { in: clean } }, data: { archived } });
+  revalidatePath("/jobs");
+  revalidatePath("/");
+}

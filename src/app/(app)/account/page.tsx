@@ -1,4 +1,5 @@
-import { requireUser } from "@/lib/auth";
+import Link from "next/link";
+import { can, requireUser } from "@/lib/auth";
 import { ROLE_INFO } from "@/lib/permissions";
 import { changePasswordAction, logoutAction } from "@/app/actions";
 import SecretChangeForm from "@/components/SecretChangeForm";
@@ -16,6 +17,9 @@ export default async function AccountPage() {
         <h2 className="h2">Change password</h2>
         <SecretChangeForm action={changePasswordAction} kind="password" />
       </section>
+      {can(me, "updateSettings") && (
+        <Link href="/settings" className="btn-secondary w-full lg:hidden">Company settings</Link>
+      )}
       <form action={logoutAction}>
         <button className="btn-secondary w-full">Sign out</button>
       </form>
