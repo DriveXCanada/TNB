@@ -1,8 +1,8 @@
 import { prisma } from "./db";
 
 export const DEFAULT_SETTINGS = {
-  companyName: "Vantage Security Consulting",
-  tagline: "See every angle. Cover every risk.",
+  companyName: "DriveX",
+  tagline: "Built to run.",
   companyPhone: "",
   companyEmail: "",
   companyAddress: "",

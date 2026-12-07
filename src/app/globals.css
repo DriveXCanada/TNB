@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
-/* Vantage Security Consulting brand: navy #132D4C, gold #D4A142 */
+/* DriveX brand (see DriveX brand guide): ink #111111, orange #E8500A.
+   The token names navy-* and gold-* are kept so every page picks up the new palette;
+   navy-* is now the DriveX neutral (ink) scale and gold-* the DriveX orange scale. */
 @theme {
-  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-50: #eef2f8;
-  --color-navy-100: #d9e1ee;
-  --color-navy-200: #b3c3dc;
-  --color-navy-300: #8099bf;
-  --color-navy-400: #4f6e9c;
-  --color-navy-500: #2f5080;
-  --color-navy-600: #1f3d66;
-  --color-navy-700: #183457;
-  --color-navy-800: #132d4c;
-  --color-navy-900: #0e2239;
-  --color-navy-950: #081626;
+  --color-navy-50: #f4f4f5;
+  --color-navy-100: #e4e4e7;
+  --color-navy-200: #c8c8cc;
+  --color-navy-300: #9a9aa0;
+  --color-navy-400: #6b6b72;
+  --color-navy-500: #4a4a50;
+  --color-navy-600: #333337;
+  --color-navy-700: #242426;
+  --color-navy-800: #1a1a1a;
+  --color-navy-900: #141414;
+  --color-navy-950: #111111;
 
-  --color-gold-50: #fcf7eb;
-  --color-gold-100: #f7eacb;
-  --color-gold-200: #efd597;
-  --color-gold-300: #e5bd62;
-  --color-gold-400: #dbab4c;
-  --color-gold-500: #d4a142;
-  --color-gold-600: #b8862c;
-  --color-gold-700: #936922;
-  --color-gold-800: #6f4f1b;
+  --color-gold-50: #fff4ed;
+  --color-gold-100: #ffe4d3;
+  --color-gold-200: #ffc6a5;
+  --color-gold-300: #ff9d6c;
+  --color-gold-400: #ff6b2b;
+  --color-gold-500: #e8500a;
+  --color-gold-600: #c94207;
+  --color-gold-700: #a3360a;
+  --color-gold-800: #822d10;
 }
 
 :root { color-scheme: light; }
@@ -36,7 +38,7 @@ body { @apply bg-slate-100 font-sans text-navy-950 antialiased; }
   .input { @apply block w-full rounded-lg border-2 border-slate-200 bg-white px-3 py-2 text-base text-navy-950 transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200 focus:outline-none disabled:bg-slate-50 sm:text-sm; }
 
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-800 px-4 py-2 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-navy-900 active:scale-[.98] disabled:opacity-50; }
-  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold tracking-wide text-navy-950 shadow-sm transition hover:bg-gold-400 active:scale-[.98] disabled:opacity-50; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-gold-400 active:scale-[.98] disabled:opacity-50; }
   .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-navy-800 bg-white px-4 py-2 text-sm font-bold text-navy-800 transition hover:bg-navy-50 active:scale-[.98] disabled:opacity-50; }
   .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-rose-700 disabled:opacity-50; }
 

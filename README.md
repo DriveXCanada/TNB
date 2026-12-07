@@ -1,6 +1,4 @@
-# Vantage Security Consulting – Process Serving
-
-Powered by **DriveX**.
+# DriveX – Process Serving
 
 A web app for running a process serving business in Nova Scotia: jobs, service attempts from the field, affidavits, employees with permissions, and a client portal.
 
