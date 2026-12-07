@@ -12,18 +12,16 @@ export default function AffidavitEditor({
   action,
   cancelHref,
   photos = [],
-  documents = [],
 }: {
   initial: AffidavitData;
   statements: Record<AffidavitTemplate, string>;
   action: (fd: FormData) => Promise<void>;
   cancelHref: string;
   photos?: { id: string; caption: string }[];
-  documents?: { id: string; filename: string; mimeType: string }[];
 }) {
   const [d, setD] = useState(initial);
   const [ownWording, setOwnWording] = useState(Boolean(initial.documentsStatement.trim()));
-  const labels = attachmentLabels(d, d.docIds.length > 0);
+  const labels = attachmentLabels(d, false);
   const set = <K extends keyof AffidavitData>(k: K, v: AffidavitData[K]) => setD((x) => ({ ...x, [k]: v }));
   const text = (k: keyof AffidavitData, rows = 1) => (
     <textarea className={`${field} resize-none`} rows={rows} value={String(d[k])} onChange={(e) => set(k, e.target.value as never)} />
@@ -86,8 +84,7 @@ export default function AffidavitEditor({
 
         {/* What the court needs: exactly which documents, for which claim */}
         <div className="mt-3 rounded-lg border-l-4 border-gold-500 bg-gold-50 p-3">
-          <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs font-bold tracking-wide text-gold-800 uppercase">
-            <span>Documents statement (printed in bold)</span>
+          <div className="mb-1 flex justify-end text-xs">
             <button
               type="button"
               className="link normal-case"
@@ -105,39 +102,8 @@ export default function AffidavitEditor({
           ) : (
             <p className="text-sm font-bold text-navy-900">{autoDocumentsStatement(d)}</p>
           )}
-          {d.docIds.length > 0 && (
-            <p className="mt-1 text-sm font-bold text-navy-900">
-              Attached as {labels.docs} is a true copy of the documents {d.kind === "SERVICE" ? "I served" : "I attempted to serve"}.
-            </p>
-          )}
-          {!ownWording && <p className="mt-1 text-xs text-slate-500">Built from the Documents, Case and &quot;To be served upon&quot; boxes above.</p>}
         </div>
 
-        <div className="mt-3 rounded-lg border-2 border-dashed border-slate-200 p-3">
-          <div className="text-sm font-semibold">
-            Copy of served documents{" "}
-            <span className="font-normal text-slate-500">(attached right after the affidavit as {labels.docs})</span>
-          </div>
-          {documents.length === 0 ? (
-            <p className="mt-1 text-sm text-slate-500">
-              No documents uploaded to this job. Upload a scan of the served documents on the job&apos;s Edit page to attach them here.
-            </p>
-          ) : (
-            <div className="mt-2 space-y-1">
-              {documents.map((doc) => (
-                <label key={doc.id} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    checked={d.docIds.includes(doc.id)}
-                    onChange={(e) => set("docIds", e.target.checked ? [...d.docIds, doc.id] : d.docIds.filter((x) => x !== doc.id))}
-                    className="h-4 w-4"
-                  />
-                  📄 <a className="link" href={`/api/files/${doc.id}`} target="_blank">{doc.filename}</a>
-                </label>
-              ))}
-            </div>
-          )}
-        </div>
 
         <div className="mt-4 text-sm font-semibold">Additional Comments:</div>
         {text("comments", 4)}
