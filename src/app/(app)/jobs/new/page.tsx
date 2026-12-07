@@ -14,7 +14,7 @@ export default async function NewJobPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <h1 className="h1">New job</h1>
-      <JobForm action={createJobAction} clients={clients} servers={servers} defaultCourt={settings.defaultCourt} defaultServerId={servers.find((s) => s.defaultServer)?.id} />
+      <JobForm action={createJobAction} clients={clients} servers={servers} defaultCourt={settings.defaultCourt} defaultDocuments={settings.defaultDocuments} defaultServerId={servers.find((s) => s.defaultServer)?.id} />
     </div>
   );
 }

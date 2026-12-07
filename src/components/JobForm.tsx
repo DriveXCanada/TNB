@@ -16,6 +16,7 @@ export default function JobForm({
   defaultCourt,
   defaultServerId = "",
   jobNumber,
+  defaultDocuments = "Notice of Claim (Form 1)",
 }: {
   action: (fd: FormData) => Promise<void>;
   job?: JobFormValues;
@@ -25,6 +26,7 @@ export default function JobForm({
   defaultServerId?: string;
   /** Shown read-only; new jobs get the next number on save. */
   jobNumber?: string;
+  defaultDocuments?: string;
 }) {
   const v = (k: string) => job?.[k] ?? "";
   const [clientId, setClientId] = useState(v("clientId"));
@@ -78,7 +80,7 @@ export default function JobForm({
 
       <section className="card grid gap-4 sm:grid-cols-2">
         <h2 className="h2 sm:col-span-2">Court case</h2>
-        <div><label className="label">Court case number</label><input className="input" name="courtFileNumber" defaultValue={v("courtFileNumber")} placeholder="Hfx No. 512345" /></div>
+        <div><label className="label">Court case number</label><input className="input" name="courtFileNumber" defaultValue={v("courtFileNumber")} placeholder="SCD 554606" /></div>
         <div>
           <label className="label">Plaintiff</label>
           <input className="input" name="plaintiff" value={plaintiff} onChange={(e) => { setPlaintiff(e.target.value); setPlaintiffTouched(true); }} placeholder="Filled in from the client" />
@@ -94,7 +96,7 @@ export default function JobForm({
             {NS_COUNTIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
-        <div className="sm:col-span-2"><label className="label">Documents to be served</label><textarea className="input" rows={2} name="documentsServed" defaultValue={v("documentsServed")} placeholder="Notice of Action and Statement of Claim" /></div>
+        <div className="sm:col-span-2"><label className="label">Documents to be served</label><textarea className="input" rows={2} name="documentsServed" defaultValue={job ? v("documentsServed") : defaultDocuments} placeholder="Notice of Claim (Form 1)" /></div>
         <div className="sm:col-span-2"><label className="label">Upload documents (PDF, images)</label><input className="input" type="file" name="documents" multiple /></div>
       </section>
 

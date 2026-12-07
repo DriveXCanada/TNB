@@ -23,6 +23,8 @@ export type AffidavitData = {
   recipientAddress: string;
   manner: string;
   documents: string;
+  /** Sentence naming exactly what was served and for which claim. Empty = written automatically. */
+  documentsStatement: string;
   comments: string;
   includeFees: boolean;
   fees: string;
@@ -33,7 +35,30 @@ export type AffidavitData = {
   footer: string;
   /** Attempt photos to attach as exhibit pages. */
   photoIds: string[];
+  /** Job documents (the served documents) to attach as Schedule "A". */
+  docIds: string[];
 };
+
+/**
+ * What the attachments are called. The standard (Small Claims) layout uses Schedules; the Nova Scotia
+ * Form 31.05 layout uses Exhibits. The served documents always come first ("A"); photos follow.
+ */
+export function attachmentLabels(a: Pick<AffidavitData, "template">, hasDocs: boolean) {
+  const word = a.template === "ns" ? "Exhibit" : "Schedule";
+  return { docs: `${word} "A"`, photos: `${word} "${hasDocs ? "B" : "A"}"` };
+}
+
+/** The sentence the court asked for: exactly which documents were (or were to be) served, and for which claim. */
+export function autoDocumentsStatement(a: Pick<AffidavitData, "kind" | "servedUpon" | "documents" | "caseNo">) {
+  const docs = a.documents.trim() || "documents";
+  const claim = a.caseNo.trim() ? ` in relation to claim ${a.caseNo.trim()}` : "";
+  const verb = a.kind === "SERVICE" ? "I served on" : "I attempted to serve on";
+  return `The documents ${verb} ${a.servedUpon || "the defendant"} were the ${docs}${claim}.`;
+}
+
+export function documentsStatementOf(a: AffidavitData) {
+  return a.documentsStatement.trim() || autoDocumentsStatement(a);
+}
 
 export const AFFIDAVIT_TEMPLATES: { value: AffidavitTemplate; label: string }[] = [
   { value: "standard", label: "Standard Affidavit" },
@@ -61,13 +86,20 @@ export function keyAttempt(job: JobFull) {
 }
 
 /** Pre-fill an affidavit from the job, its attempts and the company settings. */
-export function defaultAffidavit(job: JobFull, settings: Settings, template: AffidavitTemplate = "standard", photoIds: string[] = []): AffidavitData {
+export function defaultAffidavit(
+  job: JobFull,
+  settings: Settings,
+  template: AffidavitTemplate = "standard",
+  photoIds: string[] = [],
+  docIds: string[] = []
+): AffidavitData {
   const { attempts, served, last, deponentUser } = keyAttempt(job);
   const name = deponentUser?.name ?? "";
+  const documents = job.documentsServed?.trim() || settings.defaultDocuments || "Notice of Claim (Form 1)";
 
   let manner = last ? OUTCOME_LABEL[last.outcome] : "";
   if (served) {
-    manner = `${OUTCOME_LABEL[served.outcome]}: delivered to ${served.personServed || job.recipientName} on ${fmtDateTime(served.attemptedAt)} at ${served.address}`;
+    manner = `${OUTCOME_LABEL[served.outcome]}: I served ${served.personServed || job.recipientName} with the ${documents} on ${fmtDateTime(served.attemptedAt)} at ${served.address}`;
   }
 
   // One compact line per attempt; the address is shown only when it differs from the service address.
@@ -92,7 +124,7 @@ export function defaultAffidavit(job: JobFull, settings: Settings, template: Aff
     template,
     kind: served ? "SERVICE" : "NON_SERVICE",
     caseNo: job.courtFileNumber ?? "",
-    court: job.courtName ?? settings.defaultCourt,
+    court: job.courtName || settings.defaultCourt,
     county: job.courtCounty ?? "",
     jobRef: `${jobNo(job.number)}${job.clientReference ? ` (${job.clientReference})` : ""}`,
     plaintiff: job.plaintiff ?? "",
@@ -104,7 +136,8 @@ export function defaultAffidavit(job: JobFull, settings: Settings, template: Aff
     statement: statementFor(template, name || "______________", deponentUser?.city ?? null, settings),
     recipientAddress: `${job.recipientName}, ${last?.address ?? job.address}`,
     manner,
-    documents: job.documentsServed ?? "",
+    documents,
+    documentsStatement: "",
     comments,
     includeFees: false,
     fees: job.fee ? `Service fee: $${job.fee.toFixed(2)}` : "",
@@ -114,6 +147,7 @@ export function defaultAffidavit(job: JobFull, settings: Settings, template: Aff
     commissionerTitle: settings.commissionerTitle,
     footer: settings.affidavitFooter,
     photoIds,
+    docIds,
   };
 }
 

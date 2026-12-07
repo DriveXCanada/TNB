@@ -30,7 +30,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               {PROVINCES.map((p) => <option key={p}>{p}</option>)}
             </select>
           </div>
-          <div><label className="label">Default court</label><input className="input" name="defaultCourt" defaultValue={s.defaultCourt} placeholder="Court of King's Bench of Alberta" /></div>
+          <div><label className="label">Default court</label><input className="input" name="defaultCourt" defaultValue={s.defaultCourt} placeholder="Small Claims Court of Nova Scotia" /></div>
+          <div className="sm:col-span-2"><label className="label">Default documents served (new jobs and affidavits)</label><input className="input" name="defaultDocuments" defaultValue={s.defaultDocuments} placeholder="Notice of Claim (Form 1)" /></div>
           <div className="sm:col-span-2"><label className="label">Oath wording</label><input className="input" name="oathPhrase" defaultValue={s.oathPhrase} /></div>
           <div className="sm:col-span-2"><label className="label">Commissioner signature line</label><input className="input" name="commissionerTitle" defaultValue={s.commissionerTitle} /></div>
           <div className="sm:col-span-2"><label className="label">Standard affidavit statement ({"{name}"} = server&apos;s name)</label><textarea className="input" rows={4} name="affidavitStatement" defaultValue={s.affidavitStatement} /></div>
