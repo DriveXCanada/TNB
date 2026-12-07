@@ -9,8 +9,11 @@ export default function AuthShell({ company, tagline, children }: { company: str
         <h1 className="text-2xl font-extrabold tracking-wide uppercase lg:text-4xl">{company}</h1>
         {tagline && <p className="mt-2 text-sm font-semibold tracking-[.14em] text-gold-400 uppercase lg:text-base">{tagline}</p>}
       </section>
-      <section className="flex items-center justify-center bg-slate-100 p-6">
+      <section className="flex flex-col items-center justify-center bg-slate-100 p-6">
         <div className="card w-full max-w-sm border-t-4 border-t-gold-500 p-6 sm:p-8">{children}</div>
+        <p className="mt-6 text-center text-xs text-slate-500">
+          Powered by <a href="https://drivexcanada.com" className="font-bold text-slate-700 hover:text-slate-900">DriveX</a>
+        </p>
       </section>
     </main>
   );
