@@ -16,13 +16,13 @@ export default async function PortalLayout({ children }: { children: React.React
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/mark-light.png" alt="" className="h-9 w-auto" />
             <div className="min-w-0">
-              <div className="truncate font-extrabold tracking-wide uppercase">{s.companyName}</div>
-              <div className="truncate text-[11px] font-semibold tracking-[.12em] text-gold-400 uppercase">Client portal · {u.client.name}</div>
+              <div className="font-display truncate text-lg font-semibold">{s.companyName}</div>
+              <div className="truncate text-[11px] font-semibold tracking-[.12em] text-gold-300 uppercase">Client portal · {u.client.name}</div>
             </div>
           </Link>
           <div className="hidden text-right text-sm sm:block">
             <div className="font-bold">{u.name}</div>
-            <Link href="/portal/account" className="text-xs font-semibold text-gold-400 hover:text-gold-300">Change PIN</Link>
+            <Link href="/portal/account" className="text-xs font-semibold text-gold-300 hover:text-gold-200">Change PIN</Link>
           </div>
           <Link href="/portal/account" className="text-sm font-semibold text-navy-200 hover:text-white sm:hidden">PIN</Link>
           <form action={portalLogoutAction}><button className="text-sm font-semibold text-navy-200 hover:text-white">Sign out</button></form>

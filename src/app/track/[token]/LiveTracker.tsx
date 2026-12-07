@@ -56,8 +56,8 @@ export default function LiveTracker({ token, initial, timeZone }: { token: strin
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/mark-light.png" alt="" className="h-9 w-auto" />
         <div className="flex-1">
-          <div className="font-extrabold tracking-wide uppercase">{company.name}</div>
-          <div className="text-[11px] font-semibold tracking-[.12em] text-gold-400 uppercase">Live service tracking</div>
+          <div className="font-display text-lg font-semibold">{company.name}</div>
+          <div className="text-[11px] font-semibold tracking-[.12em] text-gold-300 uppercase">Live service tracking</div>
         </div>
         <div className="flex items-center gap-2 text-xs font-semibold">
           <span className={`h-2.5 w-2.5 rounded-full ${online ? "animate-pulse bg-emerald-400" : "bg-slate-400"}`} />

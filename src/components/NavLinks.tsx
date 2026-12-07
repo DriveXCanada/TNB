@@ -27,7 +27,7 @@ export default function NavLinks({ items, variant }: { items: NavItem[]; variant
                 on ? "border-gold-500 bg-navy-700 text-white" : "border-transparent text-navy-100 hover:bg-navy-700/60 hover:text-white"
               }`}
             >
-              <Icon className={`h-5 w-5 ${on ? "text-gold-400" : ""}`} strokeWidth={2.25} />
+              <Icon className={`h-5 w-5 ${on ? "text-gold-300" : ""}`} strokeWidth={2.25} />
               {it.label}
             </Link>
           );
@@ -43,7 +43,7 @@ export default function NavLinks({ items, variant }: { items: NavItem[]; variant
         const Icon = ICONS[it.icon];
         const on = isActive(path, it.href);
         return (
-          <Link key={it.href} href={it.href} className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${on ? "text-gold-400" : "text-navy-100"}`}>
+          <Link key={it.href} href={it.href} className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold ${on ? "text-gold-300" : "text-navy-100"}`}>
             <Icon className="h-6 w-6" strokeWidth={2.25} />
             {it.label}
           </Link>

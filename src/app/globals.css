@@ -1,49 +1,54 @@
 @import "tailwindcss";
 
-/* DriveX brand (see DriveX brand guide): ink #111111, orange #E8500A.
-   The token names navy-* and gold-* are kept so every page picks up the new palette;
-   navy-* is now the DriveX neutral (ink) scale and gold-* the DriveX orange scale. */
+/* DriveX "Harbour Signal" brand (see the DriveX brand kit): navy #1B2E45, lobster #C8452D, cream #F6F1E7.
+   The token names navy-* and gold-* are kept so every page picks up the palette;
+   navy-* is the Harbour Navy scale and gold-* is the Lobster accent scale. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
 
-  --color-navy-50: #f4f4f5;
-  --color-navy-100: #e4e4e7;
-  --color-navy-200: #c8c8cc;
-  --color-navy-300: #9a9aa0;
-  --color-navy-400: #6b6b72;
-  --color-navy-500: #4a4a50;
-  --color-navy-600: #333337;
-  --color-navy-700: #242426;
-  --color-navy-800: #1a1a1a;
-  --color-navy-900: #141414;
-  --color-navy-950: #111111;
+  --color-cream: #f6f1e7;
+  --color-sand: #e2d9c6;
 
-  --color-gold-50: #fff4ed;
-  --color-gold-100: #ffe4d3;
-  --color-gold-200: #ffc6a5;
-  --color-gold-300: #ff9d6c;
-  --color-gold-400: #ff6b2b;
-  --color-gold-500: #e8500a;
-  --color-gold-600: #c94207;
-  --color-gold-700: #a3360a;
-  --color-gold-800: #822d10;
+  --color-navy-50: #f3f5f8;
+  --color-navy-100: #e3e8ef;
+  --color-navy-200: #c5cfdc;
+  --color-navy-300: #9aa9bd;
+  --color-navy-400: #6b7f99;
+  --color-navy-500: #4a5f7b;
+  --color-navy-600: #34496a;
+  --color-navy-700: #26405f;
+  --color-navy-800: #1b2e45;
+  --color-navy-900: #111e2e;
+  --color-navy-950: #0b1420;
+
+  --color-gold-50: #fdf3f0;
+  --color-gold-100: #f8e1da;
+  --color-gold-200: #f3c3b5;
+  --color-gold-300: #f0a08c;
+  --color-gold-400: #e07a62;
+  --color-gold-500: #c8452d;
+  --color-gold-600: #a83a24;
+  --color-gold-700: #8a2f1d;
+  --color-gold-800: #6b2517;
 }
 
 :root { color-scheme: light; }
-body { @apply bg-slate-100 font-sans text-navy-950 antialiased; }
+body { @apply bg-cream font-sans text-navy-950 antialiased; }
+.font-display { font-variation-settings: "opsz" 144; letter-spacing: -0.02em; }
 
 @layer components {
-  .card { @apply rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5; }
+  .card { @apply rounded-xl border border-sand bg-white p-4 shadow-sm sm:p-5; }
   .label { @apply mb-1 block text-sm font-semibold text-navy-800; }
   .input { @apply block w-full rounded-lg border-2 border-slate-200 bg-white px-3 py-2 text-base text-navy-950 transition focus:border-gold-500 focus:ring-2 focus:ring-gold-200 focus:outline-none disabled:bg-slate-50 sm:text-sm; }
 
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-800 px-4 py-2 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-navy-900 active:scale-[.98] disabled:opacity-50; }
-  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-gold-400 active:scale-[.98] disabled:opacity-50; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-2 text-sm font-bold tracking-wide text-white shadow-sm transition hover:bg-gold-600 active:scale-[.98] disabled:opacity-50; }
   .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 border-navy-800 bg-white px-4 py-2 text-sm font-bold text-navy-800 transition hover:bg-navy-50 active:scale-[.98] disabled:opacity-50; }
   .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:bg-rose-700 disabled:opacity-50; }
 
   .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide; }
-  .h1 { @apply text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl; }
+  .h1 { @apply font-display text-2xl font-semibold text-navy-900 sm:text-3xl; }
   .h2 { @apply text-lg font-bold text-navy-900; }
   .eyebrow { @apply text-xs font-bold tracking-[.14em] text-gold-700 uppercase; }
   .muted { @apply text-sm text-slate-500; }

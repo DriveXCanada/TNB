@@ -2,7 +2,7 @@ import { prisma } from "./db";
 
 export const DEFAULT_SETTINGS = {
   companyName: "DriveX",
-  tagline: "Built to run.",
+  tagline: "Built to run. Built right here.",
   companyPhone: "",
   companyEmail: "",
   companyAddress: "",
